@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
+import java.time.Clock;
 import java.time.LocalDateTime;
 
 
@@ -23,6 +24,7 @@ public class AuthenticationService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final SmsSender smsSender;
+    private final Clock clock;
 
     private String generateVerificationCode() {
         SecureRandom random = new SecureRandom();
@@ -42,7 +44,7 @@ public class AuthenticationService {
                 request.fullName(), request.phoneNumber(), password
         );
         user.setVerificationCode(otp);
-        user.setVerificationCodeExpiresAt(LocalDateTime.now().plusMinutes(15));
+        user.setVerificationCodeExpiresAt(LocalDateTime.now(clock).plusMinutes(15));
         user.setEnabled(false);
 
         userRepository.save(user);
@@ -60,7 +62,7 @@ public class AuthenticationService {
             throw new RuntimeException("Invalid or expired verification code");
         }
 
-        if (user.getVerificationCodeExpiresAt().isBefore(LocalDateTime.now())) {
+        if (user.getVerificationCodeExpiresAt().isBefore(LocalDateTime.now(clock))) {
             throw new RuntimeException("Verification code has expired");
         }
         user.setEnabled(true);
@@ -92,7 +94,7 @@ public class AuthenticationService {
                 request.phoneNumber()).orElseThrow(() -> new RuntimeException("Invalid credentials")
         );
         user.setVerificationCode(otp);
-        user.setVerificationCodeExpiresAt(LocalDateTime.now().plusMinutes(15));
+        user.setVerificationCodeExpiresAt(LocalDateTime.now(clock).plusMinutes(15));
 
         userRepository.save(user);
         smsSender.sendMessage(user.getPhoneNumber(), NotificationTemplates.verificationMessage(otp));
