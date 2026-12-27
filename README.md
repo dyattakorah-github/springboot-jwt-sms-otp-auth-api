@@ -15,7 +15,7 @@ A secure phone number-based authentication API built with Spring Boot, Spring Se
 
 ## Tech Stack
 
-- Java 23
+- Java 21
 - Spring Boot 4.0.6
 - Spring Security
 - Spring Data JPA
@@ -73,7 +73,7 @@ A secure phone number-based authentication API built with Spring Boot, Spring Se
 ```json
 {
   "phoneNumber": "+233241234567",
-  "otp": "123456"
+  "verificationCode": "123456"
 }
 ```
 
@@ -132,7 +132,7 @@ src/main/java/com/example/SpringAuth2/
 
 Make sure you have the following installed:
 
-- Java 23
+- Java 21
 - Maven
 - PostgreSQL
 - Africa's Talking Account (Sandbox for development)
@@ -144,7 +144,7 @@ Make sure you have the following installed:
 #### Clone Repository
 
 ```bash
-git clone hgit@github.com:dyattakorah-github/springboot-jwt-sms-otp-auth-api.git
+git clone git@github.com:dyattakorah-github/springboot-jwt-sms-otp-auth-api.git
 cd springboot-jwt-sms-otp-auth-api
 ```
 
