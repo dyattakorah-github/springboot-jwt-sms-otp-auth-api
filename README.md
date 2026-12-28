@@ -112,7 +112,7 @@ A secure phone number-based authentication API built with Spring Boot, Spring Se
 ## Project Structure
 
 ```text
-src/main/java/com/example/SpringAuth2/
+src/main/java/com/dyattakorah/phoneauth/
 │
 ├── config/
 ├── controller/
