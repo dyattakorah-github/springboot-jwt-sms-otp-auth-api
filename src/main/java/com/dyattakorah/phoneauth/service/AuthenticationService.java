@@ -10,6 +10,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
 import java.time.Clock;
@@ -32,6 +33,7 @@ public class AuthenticationService {
         return String.valueOf(otp);
     }
 
+    @Transactional
     public RegisterResponse registerUser(RegisterRequest request) {
         if (userRepository.existsByPhoneNumber(request.phoneNumber())) {
             throw new RuntimeException("Phone number already registered");
